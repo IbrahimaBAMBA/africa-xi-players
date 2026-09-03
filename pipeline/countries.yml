@@ -1,0 +1,83 @@
+# Configuration des 7 pays cibles (AFRICA XI)
+# Format: ISO 3166-1 alpha-2, QID Wikidata, hubs de diaspora
+
+countries:
+  CI:  # Côte d'Ivoire
+    wikidata_qid: Q924
+    name: "Côte d'Ivoire"
+    diaspora_hubs:
+      - Q142  # France (hub historique)
+      - Q29  # Espagne
+      - Q35  # Belgique
+    primary_leagues:
+      - "Ligue 1 Ivoirienne"
+
+  SN:  # Sénégal
+    wikidata_qid: Q1041
+    name: "Sénégal"
+    diaspora_hubs:
+      - Q142  # France
+      - Q29  # Espagne
+      - Q38  # Italie
+    primary_leagues:
+      - "Ligue 1 Sénégalaise"
+
+  MA:  # Maroc
+    wikidata_qid: Q1028
+    name: "Maroc"
+    diaspora_hubs:
+      - Q142  # France
+      - Q29  # Espagne
+      - Q183  # Allemagne
+    primary_leagues:
+      - "Botola Pro"
+
+  CM:  # Cameroun
+    wikidata_qid: Q1009
+    name: "Cameroun"
+    diaspora_hubs:
+      - Q142  # France
+      - Q35  # Belgique
+      - Q30  # États-Unis
+    primary_leagues:
+      - "Elite One (Cameroun)"
+
+  DZ:  # Algérie
+    wikidata_qid: Q262
+    name: "Algérie"
+    diaspora_hubs:
+      - Q142  # France
+      - Q183  # Allemagne
+      - Q29  # Espagne
+    primary_leagues:
+      - "Ligue 1 Algérienne"
+
+  ML:  # Mali
+    wikidata_qid: Q912
+    name: "Mali"
+    diaspora_hubs:
+      - Q142  # France
+      - Q35  # Belgique
+    primary_leagues:
+      - "Ligue 1 Malienne"
+
+  NG:  # Nigéria
+    wikidata_qid: Q1033
+    name: "Nigéria"
+    diaspora_hubs:
+      - Q142  # France
+      - Q30  # États-Unis
+      - Q35  # Belgique
+    primary_leagues:
+      - "NPFL (Nigéria)"
+
+# Paramètres globaux
+extract:
+  wdqs_endpoint: "https://query.wikidata.org/sparql"
+  throttle_seconds: 1  # Respecter les rate limits WDQS
+  timeout_seconds: 30
+
+# Professions considérées comme joueur professionnel
+player_professions:
+  - Q937857  # footballer
+  - Q13973630  # association football player

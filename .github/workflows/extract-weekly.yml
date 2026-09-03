@@ -1,0 +1,57 @@
+# Extraction hebdomadaire des joueurs (lundi 04:00 UTC)
+
+name: Weekly Extract & PR
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'  # Lundi 04:00 UTC
+  workflow_dispatch:  # Déclenchement manuel
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run pipeline
+        run: python pipeline/run.py --output data/
+
+      - name: License guard: vérifier pas de colonne Transfermarkt
+        run: |
+          if python -c "import json; data = json.load(open('data/players.json')); keys = list(set(k for record in data for k in record.keys())); blocked = [k for k in keys if any(x in k.lower() for x in ['transfermarkt', 'market_value', 'fbref_id'])]; exit(1 if blocked else 0)" 2>/dev/null; then
+            echo "✓ Licence guard passed"
+          else
+            echo "✗ Données Transfermarkt ou FBref trouvées dans l'export. Aborting."
+            exit 1
+          fi
+
+      - name: Create Pull Request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          commit-message: 'data: extraction hebdomadaire ({{ env.GITHUB_RUN_NUMBER }})'
+          title: '[auto] Extraction hebdomadaire des joueurs'
+          body: |
+            Extraction automatique du pipeline Wikidata.
+            
+            - Exécuté : ${{ github.event.schedule || 'manuel' }}
+            - Joueurs extraits : à compléter après contrôle
+            - Couverture mise à jour : `data/coverage.md`
+          branch: extract/weekly
+          delete-branch: true
+          labels: |
+            data-import
+            automated
