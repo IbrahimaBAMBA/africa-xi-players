@@ -1,0 +1,62 @@
+name: Refresh dataset
+
+on:
+  schedule:
+    # Weekly, Monday 04:00 UTC. Wikidata edits settle over the weekend.
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: "Why this manual run?"
+        required: false
+        default: "manual refresh"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run pipeline
+        run: python -m pipeline.run --config pipeline/config/countries.yml
+
+      - name: Validate output
+        run: python -m pipeline.validate --strict
+
+      - name: Guard against non-redistributable data
+        run: python -m pipeline.validate --licence-guard
+
+      - name: Open pull request on change
+        uses: peter-evans/create-pull-request@v6
+        with:
+          commit-message: "data: weekly refresh from Wikidata"
+          branch: automated/dataset-refresh
+          delete-branch: true
+          title: "data: weekly dataset refresh"
+          body: |
+            Automated refresh from Wikidata.
+
+            Review the diff before merging. Large swings in player counts or
+            `switch_status` usually mean an upstream Wikidata change, not a
+            real-world one.
+
+            Coverage report: `reports/coverage.md`
+          labels: |
+            automated
+            data-refresh

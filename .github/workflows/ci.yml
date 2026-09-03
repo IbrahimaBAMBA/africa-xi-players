@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Lint
+        run: ruff check pipeline/
+
+      - name: Test
+        run: pytest -v
+
+  licence-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Block non-redistributable columns
+        run: |
+          # data/ is CC0 and must stay legally clean. Transfermarkt-derived
+          # columns are CC BY-NC-SA and cannot ship in a monetised product.
+          FORBIDDEN="market_value_eur transfermarkt_id tm_player_id fbref_id highest_market_value"
+          FAILED=0
+
+          for col in $FORBIDDEN; do
+            if grep -rl --include="*.csv" --include="*.json" "$col" data/ 2>/dev/null; then
+              echo "::error::Non-redistributable column '$col' found in data/."
+              echo "See docs/LICENSING.md. Enrichment output belongs in data/_local/ only."
+              FAILED=1
+            fi
+          done
+
+          if [ -d "data/_local" ]; then
+            echo "::error::data/_local/ is committed. It must remain git-ignored."
+            FAILED=1
+          fi
+
+          exit $FAILED
