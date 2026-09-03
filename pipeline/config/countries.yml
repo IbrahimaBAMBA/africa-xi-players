@@ -1,0 +1,49 @@
+# Scope for v1 — the seven AFRICA XI launch federations.
+# Adding a country here automatically extends the SPARQL extraction.
+
+countries:
+  - code: CIV
+    name: Côte d'Ivoire
+    wikidata_qid: Q1008
+    federation: FIF
+    diaspora_hubs: [FRA, BEL, NLD, GBR]
+
+  - code: SEN
+    name: Sénégal
+    wikidata_qid: Q1041
+    federation: FSF
+    diaspora_hubs: [FRA, ESP, ITA, BEL]
+
+  - code: MAR
+    name: Maroc
+    wikidata_qid: Q1028
+    federation: FRMF
+    diaspora_hubs: [FRA, NLD, BEL, ESP, DEU]
+
+  - code: CMR
+    name: Cameroun
+    wikidata_qid: Q1009
+    federation: FECAFOOT
+    diaspora_hubs: [FRA, DEU, BEL, ESP]
+
+  - code: DZA
+    name: Algérie
+    wikidata_qid: Q262
+    federation: FAF
+    diaspora_hubs: [FRA, ESP, ITA, DEU]
+
+  - code: MLI
+    name: Mali
+    wikidata_qid: Q912
+    federation: FEMAFOOT
+    diaspora_hubs: [FRA, ESP, BEL]
+
+  - code: NGA
+    name: Nigeria
+    wikidata_qid: Q1033
+    federation: NFF
+    diaspora_hubs: [GBR, USA, DEU, FRA]
+
+# Diaspora hubs drive detection of players born outside Africa who may hold
+# or claim a CAF nationality. They widen the candidate net; they do not by
+# themselves establish eligibility.

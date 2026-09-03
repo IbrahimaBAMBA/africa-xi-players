@@ -1,0 +1,23 @@
+# Manual curation overrides — reviewed by pull request.
+#
+# Each row corrects or supplements pipeline output for one player and one field.
+# Overrides always win over automated derivation, set confidence to 1.0 and mark
+# the record manually_curated = true.
+#
+# RULES
+#   1. source_url is mandatory and must be publicly accessible.
+#   2. One row per corrected field. Do not batch fields into one row.
+#   3. Prefer federation, FIFA or established press sources.
+#   4. Never override switch_status to "eligible" without an explicit,
+#      citable statement. False positives are worse than gaps here.
+#
+# COLUMNS
+#   wikidata_qid  entity ID of the player
+#   field         schema field being overridden (see docs/SCHEMA.md)
+#   value         corrected value; lists are pipe-separated (e.g. SEN|FRA)
+#   source_url    public evidence
+#   reviewed_by   GitHub handle of the reviewer
+#   reviewed_at   ISO 8601 date
+#   note          short rationale
+#
+wikidata_qid,field,value,source_url,reviewed_by,reviewed_at,note

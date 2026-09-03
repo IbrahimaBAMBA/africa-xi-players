@@ -1,0 +1,30 @@
+# Local enrichment output — MUST NEVER be committed.
+# Contains Transfermarkt / FBref derived data under non-redistributable terms.
+data/_local/
+*.tm.csv
+*.tm.parquet
+*.fbref.csv
+*.fbref.parquet
+
+# Pipeline caches
+.cache/
+*.sparql.cache
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Environment
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
