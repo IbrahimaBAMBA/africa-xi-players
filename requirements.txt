@@ -1,6 +1,6 @@
 # Core
 requests==2.31.0
-urllib3==2.1.0
+urllib3==2.8.0
 
 # Data processing
 pandas==2.1.3
